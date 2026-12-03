@@ -25,7 +25,7 @@ echo '<!DOCTYPE html>
 <meta name="description" content="'.$SEO_description.'" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
 <link rel="shortcut icon" href="images/favicon.ico">
-<link href="style/app.css" rel="stylesheet">
+<link href="style/app.css?v=20261203-16" rel="stylesheet">
 <link href="style/mobile.css" rel="stylesheet">
 <title>'.$titlename.'</title>
 </head>

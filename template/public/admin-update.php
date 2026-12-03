@@ -1,7 +1,7 @@
 <?php
 /* 后台在线更新：检查 manifest、校验安装包、备份并覆盖更新 */
 if(!defined('IN_CRONLITE'))exit();
-$title="在线更新";
+$title="版本更新";
 include_once(TEMPLATE_ROOT."head.php");
 
 if($isadmin!=1){
@@ -293,8 +293,8 @@ $has_update=$manifest?(wj_update_version_num($manifest['version'])>wj_update_ver
 <div class="page-head">
   <div class="page-head-copy">
     <div class="page-eyebrow"><a href="index.php?mod=admin" style="color:var(--ink-3);">后台管理</a> / 系统设置</div>
-    <h1>在线更新</h1>
-    <p class="page-sub">从更新源读取 manifest，校验安装包并自动备份后覆盖更新。</p>
+    <h1>版本更新</h1>
+    <p class="page-sub">默认读取 GitHub 最新 Release，校验安装包并自动备份后覆盖更新。</p>
   </div>
 </div>
 <div class="stat-grid cols-3">

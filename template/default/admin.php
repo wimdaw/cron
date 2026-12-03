@@ -147,7 +147,7 @@ if($isadmin==1){
           </a>
           <a class="shortcut-card" href="index.php?mod=admin-update">
             <span class="shortcut-icon"><?php echo app_icon('refresh');?></span>
-            <span><span class="shortcut-title">在线更新</span><span class="shortcut-desc">检查版本、备份并更新</span></span>
+            <span><span class="shortcut-title">版本更新</span><span class="shortcut-desc">检查 Release、备份并更新</span></span>
           </a>
         </div>
       </div>

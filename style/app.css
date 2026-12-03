@@ -1825,3 +1825,7 @@ html[data-theme="dark"] .auth-card{border-color:rgba(255,255,255,.09);}
 .system-list-row .system-identity strong{font-size:11.5px;color:var(--ink);}
 .system-list-row .data-col{font-size:12px;}
 @media(max-width:767px){.system-list-row{grid-template-columns:1fr;}.system-list-row .data-actions{justify-content:flex-start;}}
+.alert code{word-break:break-all;}
+@media(max-width:767px){
+  .stat-grid.cols-3{grid-template-columns:1fr;}
+}

@@ -31,8 +31,8 @@ if(isset($mod)&&$mod==='list')$body_class.=' list-page';
 <link href="style/vendor/bootstrap.min.css" rel="stylesheet">
 <script src="style/vendor/jquery.min.js"></script>
 <script src="style/vendor/bootstrap.min.js"></script>
-<link href="style/app.css?v=20261203-14" rel="stylesheet">
-<script src="style/app.js?v=20261203-14" defer></script>
+<link href="style/app.css?v=20261203-15" rel="stylesheet">
+<script src="style/app.js?v=20261203-15" defer></script>
 </head>
 <body class="<?php echo $body_class;?>">
 

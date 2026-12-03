@@ -12,8 +12,8 @@ if($isadmin!=1){
 }
 
 function wj_update_http($url,$tofile=null){
-	if(!preg_match('#^https?://#i',$url))return '仅支持 http/https 地址';
-	if(!function_exists('curl_init'))return '服务器未安装 curl';
+	if(!preg_match('#^https?://#i',$url))return array(false,'仅支持 http/https 地址');
+	if(!function_exists('curl_init'))return array(false,'服务器未安装 curl');
 	$ch=curl_init($url);
 	curl_setopt($ch,CURLOPT_RETURNTRANSFER,$tofile===null);
 	curl_setopt($ch,CURLOPT_FOLLOWLOCATION,true);
@@ -42,7 +42,7 @@ function wj_update_http($url,$tofile=null){
 	curl_setopt($ch,CURLOPT_HTTPHEADER,array('Accept: application/vnd.github+json'));
 	if($tofile!==null){
 		$fp=@fopen($tofile,'wb');
-		if(!$fp){curl_close($ch);return '无法写入临时文件';}
+		if(!$fp){curl_close($ch);return array(false,'无法写入临时文件');}
 		curl_setopt($ch,CURLOPT_FILE,$fp);
 	}
 	$ok=curl_exec($ch);
@@ -50,9 +50,9 @@ function wj_update_http($url,$tofile=null){
 	$err=curl_error($ch);
 	curl_close($ch);
 	if($tofile!==null)fclose($fp);
-	if($ok===false)return '网络请求失败：'.$err;
-	if($code<200||$code>=300)return '更新源返回 HTTP '.$code;
-	return true;
+	if($ok===false)return array(false,'网络请求失败：'.$err);
+	if($code<200||$code>=300)return array(false,'更新源返回 HTTP '.$code);
+	return array(true,$tofile===null?$ok:true);
 }
 
 function wj_update_version_num($v){
@@ -66,8 +66,8 @@ function wj_update_version_num($v){
 }
 
 function wj_update_fetch_manifest($url){
-	$r=wj_update_http($url);
-	if($r!==true)return array(false,$r,null);
+	list($http_ok,$r)=wj_update_http($url);
+	if(!$http_ok)return array(false,$r,null);
 	if(strlen($r)>2*1024*1024)return array(false,'发布信息过大',null);
 	$data=json_decode($r,true);
 	if(!is_array($data))return array(false,'更新源不是有效 JSON',null);
@@ -97,8 +97,8 @@ function wj_update_fetch_manifest($url){
 		}
 		if($m['package']===''&&!empty($data['zipball_url']))$m['package']=$data['zipball_url'];
 		if($m['sha256']===''&&$sha_url!==''){
-			$sr=wj_update_http($sha_url);
-			if($sr===true&&preg_match('/[a-f0-9]{64}/i',$sr,$mm))$m['sha256']=strtolower($mm[0]);
+			list($sok,$sr)=wj_update_http($sha_url);
+			if($sok&&preg_match('/[a-f0-9]{64}/i',$sr,$mm))$m['sha256']=strtolower($mm[0]);
 		}
 		if(empty($m['version']))return array(false,'release 缺少 tag_name',null);
 		return array(true,'',$m);
@@ -223,10 +223,10 @@ elseif($my==='apply'){
 			@file_put_contents($updir.'/index.html','');
 			$zipfile=$updir.'/package-'.date('Ymd-His').'.zip';
 			$staging=$updir.'/staging-'.date('Ymd-His');
-			$r=wj_update_http($m['package'],$zipfile);
-			if($r!==true){
+			list($dl_ok,$dl_msg)=wj_update_http($m['package'],$zipfile);
+			if(!$dl_ok){
 				@unlink($zipfile);
-				showmsg('下载更新包失败：'.htmlspecialchars($r,ENT_QUOTES),4);
+				showmsg('下载更新包失败：'.htmlspecialchars($dl_msg,ENT_QUOTES),4);
 			}elseif($m['sha256']!==''&&!hash_equals($m['sha256'],hash_file('sha256',$zipfile))){
 				@unlink($zipfile);
 				showmsg('更新包 SHA256 校验失败，已中止更新。',4);

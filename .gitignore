@@ -1,0 +1,13 @@
+# 本机/生产配置
+config.php
+
+# 安装锁（安装后由程序生成）
+install/job.lock
+
+# 在线更新临时文件与备份
+.update/
+
+# 系统文件
+.DS_Store
+*.log
+*.zip

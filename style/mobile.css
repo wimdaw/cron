@@ -1,0 +1,119 @@
+/*
+ * 云监控 · 触屏主题适配
+ * 与 style/app.css 共用设计变量；本文件只处理触屏主题的
+ * 旧有 .w/.h/.box/.row 结构与移动端布局，不改业务结构。
+ */
+
+body.mobile-theme{
+  background:var(--bg);
+  width:auto!important;
+  max-width:640px;
+  margin:0 auto;
+  padding:0 12px 24px;
+  font-size:15px;
+}
+.mobile-theme a{color:var(--brand);}
+.mobile-theme img{max-width:100%;height:auto;}
+
+/* 旧版头部区块 */
+.mobile-theme .Header{
+  background:linear-gradient(135deg,var(--brand),var(--brand-dark));
+  color:#fff!important;text-align:center;
+  padding:22px 16px;border-radius:var(--radius);
+  margin:14px 0;box-shadow:var(--shadow);
+  font-size:19px;font-weight:600;letter-spacing:1px;
+}
+.mobile-theme .Header img{max-height:52px;margin-bottom:8px;}
+.mobile-theme .h.Header{background:linear-gradient(135deg,var(--brand),var(--brand-dark));}
+
+/* 区块标题：左侧色条 */
+.mobile-theme .w.h{
+  background:var(--surface)!important;
+  color:var(--ink)!important;
+  border:1px solid var(--line);border-left:3px solid var(--brand);
+  border-radius:var(--radius-sm) var(--radius-sm) 0 0;
+  padding:12px 14px;margin:16px 0 0;
+  font-size:15px;font-weight:600;
+}
+.mobile-theme .w.h a{color:var(--brand);font-weight:400;font-size:13px;float:right;}
+.mobile-theme .w.h h3{font-size:15px;margin:0;}
+
+/* 内容盒 */
+.mobile-theme .box{
+  background:var(--surface);
+  border:1px solid var(--line);border-top:0;
+  border-radius:0 0 var(--radius-sm) var(--radius-sm);
+  padding:14px;line-height:1.9;
+  color:var(--ink-2);
+}
+.mobile-theme .w.h+.box{margin-bottom:4px;}
+.mobile-theme .box a{color:var(--brand);}
+.mobile-theme .box hr{border-color:var(--line);margin:10px 0;}
+.mobile-theme .row{padding:10px 2px;color:var(--ink-3);font-size:13px;}
+
+/* 导航条 */
+.mobile-theme .w.nav{
+  background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:12px 14px;margin:10px 0;
+  display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;
+  box-shadow:var(--shadow);font-size:14px;
+}
+.mobile-theme .w.nav em{color:var(--accent);font-style:normal;font-weight:600;}
+.mobile-theme .w.nav a{color:var(--ink-2);}
+.mobile-theme .w.nav a:active{color:var(--brand);}
+
+/* 表单 */
+.mobile-theme input[type="text"],
+.mobile-theme input[type="password"],
+.mobile-theme input[type="email"],
+.mobile-theme input[type="file"],
+.mobile-theme select,
+.mobile-theme textarea{
+  width:100%!important;max-width:100%;
+  height:40px;padding:8px 12px;
+  border:1px solid var(--line-strong)!important;
+  border-radius:var(--radius-sm)!important;
+  background:var(--surface)!important;
+  box-shadow:none!important;
+  font-size:15px;color:var(--ink);
+  margin:6px 0 12px;
+}
+.mobile-theme textarea{height:auto;min-height:90px;}
+.mobile-theme input:focus,.mobile-theme select:focus,.mobile-theme textarea:focus{
+  border-color:var(--brand)!important;outline:0;
+  box-shadow:0 0 0 3px rgba(59,108,246,.12)!important;
+}
+.mobile-theme input[type="submit"]{
+  width:100%;height:42px;margin:10px 0;
+  background:var(--brand);color:#fff;border:0;
+  border-radius:var(--radius-sm);font-size:15px;font-weight:600;
+}
+.mobile-theme input[type="submit"]:active{background:var(--brand-dark);}
+.mobile-theme input[type="checkbox"],.mobile-theme input[type="radio"]{
+  width:auto!important;height:auto!important;margin:0 6px 0 0!important;
+  accent-color:var(--brand);vertical-align:middle;
+}
+.mobile-theme .form-group label{font-weight:600;color:var(--ink);}
+
+/* 按钮与徽章（触屏主题若使用 Bootstrap 类） */
+.mobile-theme .btn{border-radius:var(--radius-sm);}
+.mobile-theme .label{border-radius:4px;}
+
+/* 任务卡片 */
+.mobile-theme .box b{color:var(--ink);}
+.mobile-theme .st{font-size:14px;}
+
+/* 页脚 */
+.mobile-theme .copy{
+  text-align:center;color:var(--ink-3);font-size:12.5px;
+  padding:20px 0;line-height:2;
+}
+.mobile-theme .copy a{color:var(--ink-3);}
+
+/* 表格兜底 */
+.mobile-theme table{max-width:100%;border-collapse:collapse;}
+.mobile-theme td,.mobile-theme th{word-break:break-all;}
+
+/* 内容较宽的页面（任务列表 / 后台任务管理）放宽容器宽度 */
+body.mobile-theme.mobile-wide{max-width:900px;}

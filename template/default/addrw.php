@@ -33,7 +33,7 @@ if($my==='edit'){
 	$submit_label='开始批量添加';
 }elseif($my==='upload'){
 	$mode_title='从文件导入任务';
-	$mode_sub='上传纯文本文件，每行一个以 http:// 开头的网址。';
+	$mode_sub='上传纯文本文件，每行一个以 http:// 或 https:// 开头的网址。';
 	$form_action='index.php?mod=sc&my=bulk1&sys='.$sysid.$link_q;
 	$submit_label='上传并导入';
 }
@@ -69,10 +69,10 @@ if($my==='edit'){
         <label for="task-url"><?php echo $my==='bulk'?'网址列表':'监控网址';?></label>
         <?php if($my==='bulk'){?>
         <textarea class="form-control" id="task-url" name="url" rows="8" placeholder="http://example.com&#10;http://example.com/about" required></textarea>
-        <span class="form-hint">每行一个网址，以 http:// 开头；结尾不要留空行。批量上限 <?php echo intval($conf['bulk']);?> 个。</span>
+        <span class="form-hint">每行一个网址，以 http:// 或 https:// 开头；结尾不要留空行。批量上限 <?php echo intval($conf['bulk']);?> 个。</span>
         <?php }else{?>
         <textarea class="form-control" id="task-url" name="url" rows="3" placeholder="http://example.com" required><?php echo htmlspecialchars($row1['url'],ENT_QUOTES);?></textarea>
-        <span class="form-hint">必须是一个完整的 <code>http://</code> 地址；同一网址在系统中只能添加一次。</span>
+        <span class="form-hint">必须是一个完整的 <code>http://</code> 或 <code>https://</code> 地址；同一网址在系统中只能添加一次。</span>
         <?php }?>
       </div>
       <?php }?>

@@ -1,7 +1,7 @@
 <?php
 define('IN_CRONLITE', true);
-define('VERSION', '6004');
-define('VERSION_NAME', '6.0.4');
+define('VERSION', '6005');
+define('VERSION_NAME', '6.0.5');
 define('SYSTEM_ROOT', dirname(__FILE__).'/');
 define('ROOT', dirname(SYSTEM_ROOT).'/');
 define('TIMESTAMP', time());

@@ -5,26 +5,26 @@ echo '<div class="w h">创建一个新任务</div>
 <div class="box"><form action="index.php?mod=sc&my=add1&sys='.$sysid.$link.'" method="post">
 名称:<span class="text-ok">(可不填)</span><br>
 <input type="text" name="mc" value=""><br>
-网址:<span class="text-ok">(必须包含且只能包含一个http://)</span><br>
+网址:<span class="text-ok">(必须以 http:// 或 https:// 开头)</span><br>
 <textarea name="url"></textarea><br>';
 elseif($_GET['my']=='edit')
 echo '<div class="w h">修改任务</div>
 <div class="box"><form action="index.php?mod=sc&my=edit1&sys='.$sysid.'&jobid='.$jobid.$link.'" method="post">
 名称:<span class="text-ok">(可不填)</span><br>
 <input type="text" name="mc" value="'.$row1['mc'].'"><br>
-网址:<span class="text-ok">(必须包含且只能包含一个http://)</span><br>
+网址:<span class="text-ok">(必须以 http:// 或 https:// 开头)</span><br>
 <textarea name="url">'.$row1['url'].'</textarea><br>';
 elseif($_GET['my']=='bulk')
 echo '<div class="w h">批量添加任务</div>
 <div class="box"><form action="index.php?mod=sc&my=bulk1&sys='.$sysid.$link.'" method="post">
 名称:<span class="text-ok">(可不填)</span><br>
 <input type="text" name="mc" value=""><br>
-网址:<br><span class="text-ok">每行一个，最多'.$conf['bulk'].'个(管理员无限制)，分别以 http:// 开头</span><br>
+网址:<br><span class="text-ok">每行一个，最多'.$conf['bulk'].'个(管理员无限制)，分别以 http:// 或 https:// 开头</span><br>
 <textarea name="url" style="height:150px"></textarea><br>
 <span class="text-ok">结尾不要有空行，否则也算一个</span><br>';
 elseif($_GET['my']=='upload')
 echo '<div class="w h">从文件导入任务</div>
-<div class="box">导入文本格式：<br/><span class="text-ok">每行一个网址，最多'.$conf['bulk'].'个(管理员无限制)，分别以 http:// 开头。</span>
+<div class="box">导入文本格式：<br/><span class="text-ok">每行一个网址，最多'.$conf['bulk'].'个(管理员无限制)，分别以 http:// 或 https:// 开头。</span>
 <form action="index.php?mod=sc&my=bulk1&sys='.$sysid.$link.'" method="post" enctype="multipart/form-data"><input type="file" name="file"/><br><br>';
 
 echo '任务运行时段:<br/><select class="shi" name="start" ivalue="'.$row1['start'].'">

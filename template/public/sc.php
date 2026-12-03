@@ -107,7 +107,7 @@ $pl_error='';
 $pl=wj_task_interval_input($sysid,$gl,$pl_error);
 if($pl_error!==''){showmsg(htmlspecialchars($pl_error,ENT_QUOTES),3);exit();}
 
-$urlp='!^http://(.+\.)+.+!i';
+$urlp='!^https?://(.+\.)+.+!i';
 
 if(preg_match($urlp,$url,$r))
 {
@@ -152,7 +152,7 @@ showmsg('任务添加失败!<br/>'.$DB->error(),4);
 }
 }
 else{
-showmsg('网址不合法！必须包含且只能包含一个http://',3);
+showmsg('网址不合法！必须以 http:// 或 https:// 开头',3);
 }}
 
 
@@ -193,14 +193,14 @@ echo '网址数量超过'.$conf['bulk'].'个了！</div>';
 exit;
 }
 
-$urlp='!^http://(.+\.)+.+!i';
+$urlp='!^https?://(.+\.)+.+!i';
 foreach($match as $val)
 {
 if($val!=''){
 if(preg_match($urlp,$val))
 {
 
-if($conf['block'] && preg_match('/('.$conf['block'].')/',$url)){//关键词屏蔽
+if($conf['block'] && preg_match('/('.$conf['block'].')/',$val)){//关键词屏蔽
 echo $val.'<br/><span class="text-bad">网址中包含系统禁止的关键词！</span><hr/>';continue;
 }
 
@@ -221,7 +221,7 @@ else
 echo $val.'<br/><span class="text-bad">任务添加失败!此网址已存在于系统中!</span><hr/>';
 }
 else
-echo $val.'<br/><span class="text-bad">网址不合法！必须至少包含一个http://</span><hr/>';
+echo $val.'<br/><span class="text-bad">网址不合法！必须以 http:// 或 https:// 开头</span><hr/>';
 }
 }
 if(isset($_FILES['file']))echo '<hr/><a href="index.php?mod=sc&my=upload&sys='.$sysid.$link.'">>>继续添加</a><br/><a href="index.php?mod=list&sys='.$sysid.$link.'"><< 返回我的任务列表</a></div>';
@@ -274,7 +274,7 @@ $pl_error='';
 $pl=wj_task_interval_input($sysid,$gl,$pl_error);
 if($pl_error!==''){showmsg(htmlspecialchars($pl_error,ENT_QUOTES),3);exit();}
 
-$urlp='!^http://(.+\.)+.+!i';
+$urlp='!^https?://(.+\.)+.+!i';
 if(preg_match($urlp,$url,$r))
 {
 if($conf['block'] && preg_match('/('.$conf['block'].')/',$url)){//关键词屏蔽
@@ -314,7 +314,7 @@ if($sds){
 }
 }
 else{
-showmsg('网址不合法！必须包含且只能包含一个http://');
+showmsg('网址不合法！必须以 http:// 或 https:// 开头');
 }
 }
 else{

@@ -1,7 +1,0 @@
-{
-  "version": "6.0.4",
-  "name": "6.0.4 列表错位修复",
-  "package": "https://cdn.jsdelivr.net/gh/wimdaw/cron@3d92ddf46df4cdf77657910e1cb6730b2b954cc7/dist/caihong-v6.0.4.zip",
-  "sha256": "6ecca5076c089d63fbaf1d78f2eafb6283e4921ee5cfdf8950abf7d15a60f910",
-  "notes": "修复后台用户组/用户/任务/系统列表表头与内容列错位；样式版本号更新，避免缓存旧 CSS。"
-}
